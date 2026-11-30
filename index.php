@@ -150,6 +150,14 @@ require_once __DIR__ . '/includes/header.php';
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </span>
         </a>
+        <a href="#dialog-waermepumpe" class="index-row" data-open-dialog aria-haspopup="dialog">
+          <span class="index-row__body">
+            <span class="index-row__title">Angebot Wärme&shy;pumpe</span>
+          </span>
+          <span class="index-row__arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
       </nav>
     </div><!-- /.hero__grid -->
     </div>
@@ -425,7 +433,19 @@ require_once __DIR__ . '/includes/header.php';
           }
           $gruppen[count($gruppen) - 1]['items'][] = $item;
       }
-      $spalten = count($gruppen) > 1; ?>
+      // Erste Gruppe ohne Punkte (nur Überschrift/Einleitung) steht über den Spalten
+      $kopfAllein = count($gruppen) > 1 && !$gruppen[0]['items'];
+      $spalten = count($gruppen) - ($kopfAllein ? 1 : 0) > 1 || !empty($l['angebote']);
+      $markenHtml = '';
+      if (!empty($l['marken'])) {
+          $markenHtml = '<div class="kuechenmarken" aria-label="Marken">';
+          foreach ($l['marken'] as [$file, $alt, $url]) {
+              $markenHtml .= '<a href="' . e($url) . '" target="_blank" rel="noopener noreferrer" aria-label="' . e($alt) . ': Herstellerwebsite öffnen">'
+                  . '<img src="' . e(asset_path('img/marken/' . $file)) . '" alt="' . e($alt) . '" width="160" height="64" loading="lazy"></a>';
+          }
+          $markenHtml .= '</div>';
+      }
+      $markenOben = !empty($l['marken_oben']); ?>
   <dialog id="dialog-<?php echo e($lid); ?>" class="leistung-dialog<?php echo $spalten ? ' leistung-dialog--spalten' : ''; ?>" aria-labelledby="<?php echo e($titleId); ?>">
     <div class="leistung-dialog__inner" tabindex="-1">
       <button type="button" class="leistung-dialog__close" aria-label="Schließen" data-dialog-close>
@@ -434,17 +454,29 @@ require_once __DIR__ . '/includes/header.php';
       <?php if ($l['claim'] !== ''): ?>
       <p class="eyebrow"><?php echo e($l['title']); ?></p>
       <?php endif; ?>
+      <?php if ($kopfAllein): ?>
+      <div class="leistung-dialog__kopf">
+        <h2 id="<?php echo e($titleId); ?>" class="leistung-dialog__claim"><?php echo e($heading); ?></h2>
+        <?php if ($markenOben) echo $markenHtml; ?>
+        <?php if (($l['text'] ?? '') !== ''): ?>
+        <p class="leistung-dialog__lead"><?php echo e($l['text']); ?></p>
+        <?php endif; ?>
+      </div>
+      <?php endif; ?>
       <div class="leistung-dialog__gruppen">
-        <?php foreach ($gruppen as $gi => $gruppe): ?>
-        <div class="leistung-dialog__gruppe">
+        <?php foreach ($gruppen as $gi => $gruppe):
+            if ($gi === 0 && $kopfAllein) continue; ?>
+        <div class="leistung-dialog__gruppe<?php echo ($gi > 0 && $gruppe['titel'] === '') ? ' leistung-dialog__gruppe--ohne-titel' : ''; ?>">
           <?php if ($gi === 0): ?>
           <h2 id="<?php echo e($titleId); ?>" class="leistung-dialog__claim"><?php echo e($heading); ?></h2>
           <?php if (($l['text'] ?? '') !== ''): ?>
           <p class="leistung-dialog__lead"><?php echo e($l['text']); ?></p>
           <?php endif; ?>
-          <?php else: ?>
+          <?php if ($markenOben) echo $markenHtml; ?>
+          <?php elseif ($gruppe['titel'] !== ''): ?>
           <h3 class="leistung-dialog__claim"><?php echo e($gruppe['titel']); ?></h3>
           <?php endif; ?>
+          <?php if ($gruppe['items']): ?>
           <ul class="leistung-dialog__list" role="list">
             <?php foreach ($gruppe['items'] as $item):
                 [$label, $details] = is_array($item) ? $item : [$item, '']; ?>
@@ -462,18 +494,32 @@ require_once __DIR__ . '/includes/header.php';
             </li>
             <?php endforeach; ?>
           </ul>
+          <?php endif; ?>
         </div>
         <?php endforeach; ?>
       </div>
-      <?php if (!empty($l['marken'])): ?>
-      <div class="kuechenmarken" aria-label="Marken">
-        <?php foreach ($l['marken'] as [$file, $alt, $url]): ?>
-        <a href="<?php echo e($url); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo e($alt); ?>: Herstellerwebsite öffnen">
-          <img src="<?php echo e(asset_path('img/marken/' . $file)); ?>" alt="<?php echo e($alt); ?>" width="160" height="64" loading="lazy">
-        </a>
+      <?php if (!empty($l['angebote'])): ?>
+      <h3 class="leistung-dialog__claim leistung-dialog__angebote-titel"><?php echo e($l['angebote_titel'] ?? 'Preisbeispiele'); ?></h3>
+      <div class="wp-angebote">
+        <?php foreach ($l['angebote'] as $a): ?>
+        <div class="wp-angebot">
+          <p class="wp-angebot__modell"><?php echo e($a['modell']); ?></p>
+          <p class="wp-angebot__info"><?php echo e($a['info']); ?></p>
+          <p class="wp-angebot__info"><?php echo e($a['verbrauch']); ?></p>
+          <dl class="wp-angebot__flaechen">
+            <?php foreach ($a['flaechen'] as [$typ, $qm]): ?>
+            <div><dt><?php echo e($typ); ?></dt><dd><?php echo e($qm); ?></dd></div>
+            <?php endforeach; ?>
+          </dl>
+          <p class="wp-angebot__preis"><?php echo e($a['preis']); ?></p>
+        </div>
         <?php endforeach; ?>
       </div>
       <?php endif; ?>
+      <?php if (($l['hinweis'] ?? '') !== ''): ?>
+      <p class="leistung-dialog__hinweis"><?php echo e($l['hinweis']); ?></p>
+      <?php endif; ?>
+      <?php if (!$markenOben) echo $markenHtml; ?>
     </div>
   </dialog>
   <?php endforeach; ?>

@@ -74,7 +74,7 @@ function nav_href(string $home, string $href): string
         </li>
         <li class="mobile-nav__place">
           <span class="mobile-nav__place-label">Lager &amp; Werkstatt</span>
-          <span class="mobile-nav__place-address">Munketoft 1</span>
+          <span class="mobile-nav__place-address">Munketoft 1A</span>
         </li>
         <li class="mobile-nav__place">
           <span class="mobile-nav__place-label">Büro</span>

@@ -29,7 +29,7 @@ define('SITE_URL',         rtrim(getenv('SITE_URL') ?: ($detectedSite . SITE_BAS
 define('CONTACT_STREET',   'Waitzstraße 10');
 define('CONTACT_ZIP',      '24937');
 // Zweiter Standort: Lager & Werkstatt
-define('LAGER_STREET',     'Munketoft 1');
+define('LAGER_STREET',     'Munketoft 1A');
 define('LAGER_ZIP',        '24941');
 define('CONTACT_CITY',     'Flensburg');
 define('CONTACT_PHONE',    '0461 - 9788 - 7885');

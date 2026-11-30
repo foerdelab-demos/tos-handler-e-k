@@ -202,6 +202,6 @@ return [
     ],
     [
         'title'    => 'Spaß bei der Arbeit!',
-        'ergebnis' => ['team-1.webp', 'team-2.webp'],
+        'ergebnis' => ['team-1.webp'], // team-2 entfernt: Mitarbeiter möchte nicht gezeigt werden (30.11.2026)
     ],
 ];

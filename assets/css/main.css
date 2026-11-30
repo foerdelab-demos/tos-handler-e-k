@@ -1543,9 +1543,131 @@ body.has-dialog {
     margin-top: 0;
   }
 
+  /* Spalte ohne Überschrift: Liste exakt auf Höhe der Nachbarliste (Subgrid: Zeile 1 Überschrift, Zeile 2 Liste) */
+  .leistung-dialog--spalten .leistung-dialog__gruppen:has(.leistung-dialog__gruppe--ohne-titel) {
+    grid-template-rows: auto auto;
+    row-gap: 0;
+  }
+  .leistung-dialog--spalten .leistung-dialog__gruppen:has(.leistung-dialog__gruppe--ohne-titel) > .leistung-dialog__gruppe {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .leistung-dialog--spalten .leistung-dialog__gruppe--ohne-titel > .leistung-dialog__list {
+    grid-row: 2;
+  }
+  .leistung-dialog--spalten .leistung-dialog__gruppen:has(.leistung-dialog__gruppe--ohne-titel) .leistung-dialog__list {
+    margin-top: var(--space-2);
+  }
+
   .leistung-dialog--spalten .leistung-dialog__list li {
     padding: 10px 0;
   }
+}
+
+/* Wärmepumpen-Popup: Kopf über den Spalten, Preisbeispiele als Karten (Kundenwunsch 30.11.2026) */
+.leistung-dialog__kopf {
+  margin-bottom: var(--space-4);
+}
+
+.leistung-dialog__kopf .kuechenmarken {
+  margin-top: var(--space-2);
+}
+
+.leistung-dialog__kopf .kuechenmarken img {
+  width: 150px;
+}
+
+@media (max-width: 767px) {
+  .leistung-dialog__kopf .leistung-dialog__claim {
+    font-size: 1.625rem;
+  }
+  .leistung-dialog__kopf .kuechenmarken {
+    gap: var(--space-3);
+  }
+  .leistung-dialog__kopf .kuechenmarken img {
+    width: 118px;
+  }
+}
+
+.leistung-dialog__angebote-titel {
+  margin-top: var(--space-5);
+}
+
+.wp-angebote {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .wp-angebote {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wp-angebot {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background: var(--paper, #faf8f4);
+}
+
+.wp-angebot__modell {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.wp-angebot__info {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.wp-angebot__flaechen {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.wp-angebot__flaechen div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border, var(--line));
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.wp-angebot__flaechen dt {
+  color: var(--ink-soft);
+}
+
+.wp-angebot__flaechen dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.wp-angebot__preis {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+
+.leistung-dialog__hinweis {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.5;
 }
 
 @media (max-width: 767px) {
