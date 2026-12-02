@@ -479,15 +479,24 @@ require_once __DIR__ . '/includes/header.php';
           <?php if ($gruppe['items']): ?>
           <ul class="leistung-dialog__list" role="list">
             <?php foreach ($gruppe['items'] as $item):
-                [$label, $details] = is_array($item) ? $item : [$item, '']; ?>
+                [$label, $details, $plaketten] = (is_array($item) ? $item : [$item]) + ['', '', []]; ?>
             <li>
               <span class="leistung-dialog__item"><?php echo e($label); ?></span>
               <?php if (is_array($details) && $details): ?>
+              <?php if ($plaketten): ?><div class="leistung-dialog__mit-plaketten"><?php endif; ?>
               <ul class="leistung-dialog__sublist" role="list">
                 <?php foreach ($details as $sub): ?>
                 <li><?php echo e($sub); ?></li>
                 <?php endforeach; ?>
               </ul>
+              <?php if ($plaketten): ?>
+              <div class="pruefplaketten">
+                <?php foreach ($plaketten as [$file, $alt]): ?>
+                <img src="<?php echo e(asset_path('img/marken/' . $file)); ?>" alt="<?php echo e($alt); ?>" width="400" height="400">
+                <?php endforeach; ?>
+              </div>
+              </div>
+              <?php endif; ?>
               <?php elseif (is_string($details) && $details !== ''): ?>
               <span class="leistung-dialog__details"><?php echo e($details); ?></span>
               <?php endif; ?>

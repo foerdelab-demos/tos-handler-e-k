@@ -7,7 +7,8 @@
  * - 'items'  : Reihenfolge = Anzeige-Reihenfolge. ['rubrik' => 'Überschrift'] beginnt eine neue
  *              Rubrik mit eigener Überschrift (großer Bildschirm: zweite Spalte). Ein Eintrag ist entweder ein String
  *              oder [Bezeichnung, Details]. Details als String → kleine Zeile darunter,
- *              als Array → eingerückte Unterpunkte.
+ *              als Array → eingerückte Unterpunkte. Optional drittes Element: runde Prüfplaketten
+ *              [[Bilddatei (unter assets/img/marken), Alt-Text], …], stehen neben den Unterpunkten.
  * - 'marken' : optionale Markenlogos [[Bilddatei (unter assets/img/marken), Alt-Text, Link], …]
  * - 'marken_oben' : true = Logos direkt unter der Einleitung statt am Ende
  * - 'angebote' : optionale Preisbeispiele (Karten), siehe 'waermepumpe'
@@ -41,7 +42,11 @@ return [
         'text'  => 'Wärme, Wasser, Strom und Luft: effizient geplant und sauber installiert.',
         'items' => [
             ['Heizung & Sanitär', ['Fernwärme', 'Wärmepumpen', 'Badsanierung']],
-            'Elektrotechnik',
+            // Unterpunkte Elektrotechnik: Kundenwunsch 02.12.2026
+            ['Elektrotechnik',
+             ['Neuinstallation', 'Altbausanierung', 'Erweiterungen', 'Anlagenwartung', 'E-Check', 'DGUV V3', 'Photovoltaik', 'Energieoptimierung'],
+             [['e-check.webp', 'Prüfplakette E-Check, geprüft nach VDE'],
+              ['dguv-v3.webp', 'Prüfplakette geprüft nach DGUV Vorschrift 3']]],
             'Lüftung',
         ],
     ],

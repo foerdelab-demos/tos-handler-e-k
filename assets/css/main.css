@@ -1697,6 +1697,30 @@ body.has-dialog {
   object-fit: contain;
 }
 
+/* Runde Prüfplaketten (E-Check, DGUV V3) neben den Unterpunkten Elektrotechnik */
+.leistung-dialog__mit-plaketten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+.pruefplaketten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.pruefplaketten img {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 2px 4px rgba(28, 26, 22, 0.15));
+}
+@media (max-width: 767px) {
+  .pruefplaketten img {
+    width: 96px;
+    height: 96px;
+  }
+}
+
 @media (max-width: 767px) {
   .review-dialog__inner {
     padding: var(--space-6) var(--space-3) var(--space-4);
