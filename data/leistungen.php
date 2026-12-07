@@ -12,6 +12,8 @@
  * - 'marken' : optionale Markenlogos [[Bilddatei (unter assets/img/marken), Alt-Text, Link], …]
  * - 'marken_oben' : true = Logos direkt unter der Einleitung statt am Ende
  * - 'angebote' : optionale Preisbeispiele (Karten), siehe 'waermepumpe'
+ * - 'angebote_inklusive' : Leistungen, die in allen Preisen enthalten sind (Liste über den Karten)
+ * - 'preis_zusatz' : kleine Zeile unter jedem Preis
  * - 'hinweis'  : optionaler Schlusssatz unter den Angeboten
  */
 
@@ -83,13 +85,16 @@ return [
             'Kältemittel R290 (Propan), umweltfreundlich und effizient',
             'Nur 35 dB(A) im Eco-Modus, für dicht besiedelte Wohngebiete',
             'Smart App Steuerung, kompatibel mit PV-Anlagen und Energiemanagementsystem',
-            ['rubrik' => ''], // ohne Überschrift (nur Spalte)
+        ],
+        'angebote_titel' => 'Welche Pumpe passt?',
+        // Kundenwunsch 05.12.2026: klar machen, dass der Preis nicht nur für die Pumpe gilt
+        'angebote_inklusive' => [
             'Bestehende Heizungsanlage abbauen und entsorgen',
             'Neue Anlage liefern und montieren',
             'Anlage in Betrieb nehmen und Einweisung durchführen',
             'Jederzeit ein Ansprechpartner für Sie',
         ],
-        'angebote_titel' => 'Welche Pumpe passt?',
+        'preis_zusatz' => 'inklusive Abbau, Entsorgung, Lieferung, Montage und Inbetriebnahme',
         'angebote' => [
             [
                 'modell'    => 'Wolf CHA-07/400',

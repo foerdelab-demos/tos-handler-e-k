@@ -466,7 +466,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="leistung-dialog__gruppen">
         <?php foreach ($gruppen as $gi => $gruppe):
             if ($gi === 0 && $kopfAllein) continue; ?>
-        <div class="leistung-dialog__gruppe<?php echo ($gi > 0 && $gruppe['titel'] === '') ? ' leistung-dialog__gruppe--ohne-titel' : ''; ?>">
+        <div class="leistung-dialog__gruppe">
           <?php if ($gi === 0): ?>
           <h2 id="<?php echo e($titleId); ?>" class="leistung-dialog__claim"><?php echo e($heading); ?></h2>
           <?php if (($l['text'] ?? '') !== ''): ?>
@@ -509,6 +509,16 @@ require_once __DIR__ . '/includes/header.php';
       </div>
       <?php if (!empty($l['angebote'])): ?>
       <h3 class="leistung-dialog__claim leistung-dialog__angebote-titel"><?php echo e($l['angebote_titel'] ?? 'Preisbeispiele'); ?></h3>
+      <?php if (!empty($l['angebote_inklusive'])): ?>
+      <div class="wp-inklusive">
+        <p class="wp-inklusive__titel">Inklusive:</p>
+        <ul class="wp-inklusive__liste" role="list">
+          <?php foreach ($l['angebote_inklusive'] as $leistung): ?>
+          <li><?php echo e($leistung); ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php endif; ?>
       <div class="wp-angebote">
         <?php foreach ($l['angebote'] as $a): ?>
         <div class="wp-angebot">
@@ -521,6 +531,9 @@ require_once __DIR__ . '/includes/header.php';
             <?php endforeach; ?>
           </dl>
           <p class="wp-angebot__preis"><?php echo e($a['preis']); ?></p>
+          <?php if (($l['preis_zusatz'] ?? '') !== ''): ?>
+          <p class="wp-angebot__zusatz"><?php echo e($l['preis_zusatz']); ?></p>
+          <?php endif; ?>
         </div>
         <?php endforeach; ?>
       </div>
